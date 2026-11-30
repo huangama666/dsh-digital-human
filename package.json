@@ -1,0 +1,95 @@
+{
+  "name": "@deepseek-ai/dsh-digital-human",
+  "version": "0.2.2-rc.1",
+  "private": true,
+  "description": "Local LTX-2.5 full-frame digital-human workbench.",
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml",
+      "platforms": [
+        "darwin"
+      ],
+      "listedByDefault": false
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-api-remotes"
+      ]
+    }
+  },
+  "dependencies": {
+    "@deepseek-ai/dsh-home-paths": "0.2.2-rc.1",
+    "@deepseek-ai/schemastery": "3.19.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "4.1.0",
+    "@deepseek-ai/dsh-client-connection": "0.2.2-rc.1",
+    "@deepseek-ai/dsh-credentials": "0.2.2-rc.1",
+    "@deepseek-ai/dsh-subprocess": "0.2.2-rc.1"
+  },
+  "license": "MIT",
+  "files": [
+    "LICENSE",
+    "README.md",
+    "cordis.patch.yml",
+    "lib/client.js",
+    "lib/index.js",
+    "lib/types/client/FishSettings.d.ts",
+    "lib/types/client/FishSpeechControls.d.ts",
+    "lib/types/client/VoiceCloneDialog.d.ts",
+    "lib/types/client/VoiceLibraryDialog.d.ts",
+    "lib/types/client/Workbench.d.ts",
+    "lib/types/client/api.d.ts",
+    "lib/types/client/index.d.ts",
+    "lib/types/client/locales.d.ts",
+    "lib/types/client/record-voice.d.ts",
+    "lib/types/client/use-reference-url.d.ts",
+    "lib/types/index.d.ts",
+    "lib/types/protocol.d.ts",
+    "lib/types/routes.d.ts",
+    "lib/types/worker.d.ts",
+    "locale/en.json",
+    "locale/zh.json",
+    "runtime/engine/job_store.py",
+    "runtime/engine/local_ltx.py",
+    "runtime/engine/local_tts.py",
+    "runtime/engine/ltx_concat.py",
+    "runtime/engine/ltx_speech.py",
+    "runtime/engine/ltx_worker.py",
+    "runtime/engine/output_utils.py",
+    "runtime/engine/progress_utils.py",
+    "runtime/fish_audio.py",
+    "runtime/fish_voices.py",
+    "runtime/init-runtime.py",
+    "runtime/portrait_render.py",
+    "runtime/qwen.py",
+    "runtime/render.py",
+    "runtime/serve.py",
+    "runtime/voice/server.py",
+    "runtime/voice/tts_engine.py",
+    "runtime/voice/voice_store.py",
+    "runtime/voice_catalog.py"
+  ]
+}

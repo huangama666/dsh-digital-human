@@ -1,0 +1,3 @@
+- insert:
+    - id: digital-human
+      name: '@deepseek-ai/dsh-digital-human'
